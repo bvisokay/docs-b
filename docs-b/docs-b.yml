@@ -1,0 +1,65 @@
+# Builds one PDF from any folder of markdown files. See README.md for setup.
+#
+# From the project root, with the venv active:
+#
+#   DOCS_DIR=/path/to/your/docs SITE_NAME="My Docs" \
+#   PDF_OUTPUT="$PWD/docs-b/library/my-docs.pdf" \
+#       mkdocs build -f docs-b/docs-b.yml -d "$(mktemp -d)"
+#
+# If installed into another project, use -f .vscode/docs-b/docs-b.yml
+#
+# If the browser fails to start, you may also need:
+#   apt-get update && apt-get install -y libatomic1
+
+site_name: !ENV [SITE_NAME, docs] # shown on the cover, above the version
+site_description: "docs for easy reading"
+docs_dir: !ENV DOCS_DIR # required, absolute path
+site_dir: dist # HTML output, overridden by -d in the command above
+
+extra:
+  version: 0.0.0 # shown on the cover
+  cover_title: !ENV [SITE_NAME, docs]
+
+# There is no nav on purpose: every markdown file in DOCS_DIR is included.
+
+theme:
+  name: material
+  custom_dir: overrides # holds extra.css and the cover image
+  font: false # don't fetch Google Fonts; offline/blocked network makes the PDF render time out
+
+hooks:
+  - hooks/contents_page.py # generates a contents page when the folder has no index.md
+  - hooks/pdf_bookmarks.py # adds folder > note bookmarks to the combined pdf
+
+plugins:
+  - macros
+  - exporter:
+      logging:
+        level: debug
+      formats:
+        pdf:
+          enabled: !ENV [MKDOCS_EXPORTER_PDF, true]
+          #concurrency: 16
+          stylesheets:
+            - assets/pdf.scss
+          covers:
+            front: assets/covers/front.html.j2
+            #back: assets/covers/back.html.j2
+          browser:
+            #timeout: 120000 # default is 60000 (60s)
+            debug: false
+          aggregator:
+            enabled: !ENV [MKDOCS_EXPORTER_PDF_AGGREGATOR, true]
+            output: !ENV [PDF_OUTPUT, docs-b.pdf]
+            # limits: front cover on the first page only, back cover on the last
+            # front: front cover on every page
+            # book: front cover on every page, back cover on the last
+            covers: limits
+
+markdown_extensions:
+  - admonition
+  - codehilite
+  - attr_list
+
+extra_css:
+  - extra.css

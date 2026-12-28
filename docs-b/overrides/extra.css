@@ -1,0 +1,11 @@
+.md-nav__item--nested {
+    margin-bottom: 0.8rem;
+}
+
+.md-nav__item--nested:last-child {
+    margin-bottom: 0;
+}
+
+.md-typeset hr {
+    margin-top: 3em;
+}

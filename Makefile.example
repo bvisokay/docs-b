@@ -1,0 +1,30 @@
+DATE := $(shell date +%Y%m%d)
+# if running these commands manually swap $(DATE) for 20261228 or other
+
+.PHONY: all-pdfs
+all-pdfs: site-1-docs site-2-docs site-3-docs
+
+.PHONY: site-1-docs
+# make site-1-docs
+site-1-docs:
+	tmp=$$(mktemp -d) && trap 'rm -rf "$$tmp"' EXIT && \
+	DOCS_DIR=/opt/site-1/docs SITE_NAME="site-1" \
+	PDF_OUTPUT=/opt/docs-b/docs-b/library/site-1-docs-$(DATE).pdf \
+	mkdocs build -f /opt/docs-b/docs-b/docs-b.yml -d "$$tmp"
+
+.PHONY: site-2-docs
+# make site-2-docs
+site-2-docs:
+	tmp=$$(mktemp -d) && trap 'rm -rf "$$tmp"' EXIT && \
+	DOCS_DIR=/opt/site-2/docs SITE_NAME="site-2" \
+	PDF_OUTPUT=/opt/docs-b/docs-b/library/site-2-docs-$(DATE).pdf \
+	mkdocs build -f /opt/docs-b/docs-b/docs-b.yml -d "$$tmp"
+
+.PHONY: site-3-docs
+# make site-3-docs
+site-3-docs:
+	tmp=$$(mktemp -d) && trap 'rm -rf "$$tmp"' EXIT && \
+	DOCS_DIR=/opt/site-3/docs SITE_NAME="site 3" \
+	PDF_OUTPUT=/opt/docs-b/docs-b/library/site-3-docs-$(DATE).pdf \
+	mkdocs build -f /opt/docs-b/docs-b/docs-b.yml -d "$$tmp"
+

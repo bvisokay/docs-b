@@ -1,0 +1,9 @@
+mkdocs>=1.6
+mkdocs-material>=9.0
+mkdocs-exporter
+mkdocs-macros-plugin
+python-dotenv
+
+#diagrams==0.24.4 # diagrams is for python code -> diagrams as image files
+# diagrams also requires apt install graphviz
+

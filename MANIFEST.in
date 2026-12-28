@@ -1,0 +1,3 @@
+recursive-include docs-b *
+prune docs-b/content
+prune docs-b/library

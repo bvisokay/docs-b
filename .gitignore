@@ -1,0 +1,8 @@
+.venv
+.vscode
+dist
+.env
+Makefile
+docs-b/library/*.pdf
+site/
+__pycache__/
